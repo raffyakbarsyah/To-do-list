@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List App</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="profile">
+                <h2 id="profileName">Muhammad Raffy Akbarsyah</h2>
+                <p id="profileTitle">Web Developer</p>
+            </div>
+            <div class="time-display" id="timeDisplay"></div>
+        </div>
+
+        <div class="input-section">
+            <div class="input-group">
+                <label for="taskInput">Text Area</label>
+                <textarea id="taskInput" placeholder="Tulis tugas Anda di sini..."></textarea>
+            </div>
+
+            <div class="input-group">
+                <label for="deadlineInput">Deadline</label>
+                <input type="datetime-local" id="deadlineInput" class="deadline-input">
+            </div>
+
+            <div class="input-group">
+                <label>Level Prioritas</label>
+                <div class="priority-buttons">
+                    <button class="priority-btn low" data-priority="low">Low</button>
+                    <button class="priority-btn medium active" data-priority="medium">Medium</button>
+                    <button class="priority-btn high" data-priority="high">High</button>
+                </div>
+            </div>
+
+            <button class="submit-btn" id="submitBtn">Submit</button>
+        </div>
+
+        <div class="status-check">
+            <h3>Kolom Centang - Status To Do</h3>
+            <p style="color: #856404; font-size: 14px;">Centang checkbox untuk menandai tugas sebagai selesai</p>
+        </div>
+
+        <div class="todo-lists">
+            <div class="list-section overdue">
+                <h3>Overdue (Terlambat)</h3>
+                <div id="overdueList"></div>
+            </div>
+
+            <div class="list-section">
+                <h3>To Do</h3>
+                <div id="todoList"></div>
+            </div>
+
+            <div class="list-section">
+                <h3>Done</h3>
+                <div id="doneList"></div>
+            </div>
+
+            <button class="delete-all-btn" id="deleteAllBtn">Delete All</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                ⚠️ Konfirmasi Hapus Semua
+            </div>
+            <div class="modal-body">
+                Apakah Anda yakin ingin menghapus <strong>SEMUA</strong> tugas?<br>
+                Ini akan menghapus tugas dari Overdue, To Do, dan Done.
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn modal-btn-cancel" id="cancelBtn">Batal</button>
+                <button class="modal-btn modal-btn-confirm" id="confirmDeleteBtn">Hapus Semua</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+</html>
